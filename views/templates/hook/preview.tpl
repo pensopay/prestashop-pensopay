@@ -9,11 +9,11 @@
 <div class="panel previewPayment">
     <h3>
         <i class="icon-camera"></i>
-        {$title|escape:'nofilter':'UTF-8'}
+        {$title}
     </h3>
     <div>
 	<div>
-            {$html|escape:'nofilter':'UTF-8'}
+            {$html}
         </div>
     </div>
 </div>

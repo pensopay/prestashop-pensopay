@@ -6,7 +6,7 @@
 * E-mail: support@pensopay.com
 *}
 <div class="row">
-    <div class="col-lg-5 panel pensopay-order-info">
+    <div class="panel pensopay-order-info col-lg-12">
         <div class="panel-heading">
             <img src="{$img_path|escape:'javascript':'UTF-8'}logo.gif" />
             {$title|escape:'javascript':'UTF-8'}
@@ -15,7 +15,6 @@
         <style type="text/css">
             .pensopay-order-info > div.panel-heading {
                 text-align: center;
-                height: 100% !important;
             }
 
             .pensopay-order-info > div > img {

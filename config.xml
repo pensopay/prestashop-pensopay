@@ -2,7 +2,7 @@
 <module>
     <name>pensopay</name>
     <displayName><![CDATA[Pensopay payment module]]></displayName>
-    <version><![CDATA[1.0.9]]></version>
+    <version><![CDATA[1.1.1]]></version>
     <description><![CDATA[Pensopay payment module. Supports numerous payment methods.  Apply today to start accepting online payments.]]></description>
     <author><![CDATA[PensoPay A/S]]></author>
     <tab><![CDATA[payments_gateways]]></tab>

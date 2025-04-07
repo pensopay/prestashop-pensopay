@@ -42,7 +42,7 @@ class PensoPay extends PaymentModule
     {
         $this->name = 'pensopay';
         $this->tab = 'payments_gateways';
-        $this->version = '1.0.9';
+        $this->version = '1.1.1';
         $this->v16 = _PS_VERSION_ >= '1.6.0.0';
         $this->v17 = _PS_VERSION_ >= '1.7.0.0';
         $this->author = 'PensoPay A/S';
@@ -115,11 +115,11 @@ class PensoPay extends PaymentModule
                 return false;
             }
         }
-        return $this->registerHook('payment') &&
-            $this->registerHook('header') &&
+
+
+        $result = $this->registerHook('payment') &&
             $this->registerHook('leftColumn') &&
             $this->registerHook('footer') &&
-            $this->registerHook('adminOrder') &&
             $this->registerHook('paymentReturn') &&
             $this->registerHook('PDFInvoice') &&
             $this->registerHook('postUpdateOrderStatus') &&
@@ -129,6 +129,13 @@ class PensoPay extends PaymentModule
             (!$this->v17 || $this->registerHook('displayExpressCheckout')) &&
 //            (!$this->v17 || $this->registerHook('displayCartTotalPriceLabel')) &&
             ($this->v17 || $this->registerHook('shoppingCartExtra'));
+
+        if (_PS_VERSION_ <= '8.0.1') {
+            $result = $result && $this->registerHook('header') && $this->registerHook('adminOrder');
+        } else {
+            $result = $this->registerHook('displayAdminOrder');
+        }
+        return $result;
     }
 
     public function uninstall()
@@ -480,9 +487,12 @@ class PensoPay extends PaymentModule
         if ($this->isRegisteredInHook(Hook::getIdByName('paymentTop'))) {
             $this->unRegisterHook('paymentTop');
         }
-        if (!$this->isRegisteredInHook(Hook::getIdByName('header'))) {
-            $this->registerHook('header');
+        if (_PS_VERSION_ <= '8.0.1') {
+            if (!$this->isRegisteredInHook(Hook::getIdByName('header'))) {
+                $this->registerHook('header');
+            }
         }
+
         if ($this->v17 && !$this->isRegisteredInHook(Hook::getIdByName('displayExpressCheckout'))) {
             $this->registerHook('displayExpressCheckout');
         }
@@ -498,6 +508,12 @@ class PensoPay extends PaymentModule
         if (!$this->isRegisteredInHook(Hook::getIdByName('displayHeader'))) {
             $this->registerHook('displayHeader');
         }
+//        if (!$this->isRegisteredInHook(Hook::getIdByName('displayAdminOrder'))) {
+//            $this->registerHook('displayAdminOrder');
+//        }
+//        if (!$this->isRegisteredInHook(Hook::getIdByName('adminOrder'))) {
+//            $this->registerHook('adminOrder');
+//        }
         $this->context->controller->addJqueryUI('ui.sortable');
 
         $output .= $this->displayErrors();
@@ -892,7 +908,11 @@ class PensoPay extends PaymentModule
 
     public function jsonDecode($data)
     {
-        return Tools::jsonDecode($data);
+        $data = \json_decode($data, false, 512, 0);
+        if (\JSON_ERROR_NONE !== \json_last_error()) {
+            throw new InvalidArgumentException('json_decode error: ' . \json_last_error_msg());
+        }
+        return $data;
     }
 
     public function getCurlHandle($resource, $fields = null, $method = null)
@@ -1296,6 +1316,8 @@ class PensoPay extends PaymentModule
 
     public function hookDisplayHeader()
     {
+        $this->context->controller->addCSS($this->_path.'/views/css/front.css');
+
         if ($this->getPageName() === 'cart') {
             $this->context->controller->addCSS($this->_path.'/views/css/cart.css');
             $this->context->controller->addJS($this->_path.'/views/js/cart.js');
@@ -1749,6 +1771,11 @@ class PensoPay extends PaymentModule
         $query = parse_url($vars->link->continue_url, PHP_URL_QUERY);
         parse_str($query, $args);
         return $this->display(__FILE__, 'views/templates/hook/confirmation.tpl');
+    }
+
+    public function hookDisplayAdminOrder($params)
+    {
+        return $this->hookAdminOrder($params);
     }
 
     public function hookAdminOrder($params)

@@ -47,7 +47,7 @@ class PensopayCompleteModuleFrontController extends ModuleFrontController
             $json = $pensopay->doCurl('payments/'.$trans['trans_id']);
             $vars = $pensopay->jsonDecode($json);
             $isMobilepayCheckout = !empty($vars->link->invoice_address_selection);
-            $json = Tools::jsonEncode($vars);
+            $json = json_encode($vars);
             if ($vars->accepted == 1) {
                 $checksum = $pensopay->sign($json, $setup->private_key);
                 $pensopay->validate($json, $checksum);
