@@ -1581,11 +1581,24 @@ class PensoPay extends PaymentModule
             if ($select_option) {
                 return $smarty_fields;
             }
+            // Pay later / split payment methods must disclose credit costs
+            $credit_warning_names = array(
+                'anyday-split' => 'Anyday',
+                'viabill' => 'Viabill',
+                'klarna' => 'Klarna',
+                'klarna-payments' => 'Klarna',
+            );
+            if (isset($credit_warning_names[$vars->var_name])) {
+                $checkout_text = $credit_warning_names[$vars->var_name].' - '.
+                    $this->l('Warning! Borrow responsibly – it costs money.');
+            } else {
+                $checkout_text = $this->l('Pay with').' '.$card_text;
+            }
             $fields = array(
                 'fields'      => $smarty_fields,
                 'payment_url' => $payment_url,
                 'imgs'        => $images_list,
-                'text'        => $this->l('Pay with').' '.$card_text,
+                'text'        => $checkout_text,
                 'type'        => $vars->var_name,
                 'module_dir'  => $this->_path,
                 'no_print_link'  => isset($params['no_print_link']) && $params['no_print_link'],
