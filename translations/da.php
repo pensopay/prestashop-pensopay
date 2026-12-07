@@ -76,6 +76,7 @@ $_MODULE['<{pensopay}prestashop>pensopay_b294d0df04c6d0d0d30c5e3b48c0fa09'] = 'V
 $_MODULE['<{pensopay}prestashop>pensopay_684a72e08f24f55b1138edd5a7c2b53e'] = 'udenlandsk';
 $_MODULE['<{pensopay}prestashop>pensopay_65ab8afa473616dbb5827e8d4b42d57b'] = 'Visa/Dankort';
 $_MODULE['<{pensopay}prestashop>pensopay_da9c72b9e543135f3f59e3c8ac68ef35'] = 'Betal med';
+$_MODULE['<{pensopay}prestashop>pensopay_0d736e4e24e17091b13c34f0fd0fe573'] = 'Advarsel! Lån med omtanke – det koster penge.';
 $_MODULE['<{pensopay}prestashop>pensopay_b3d378b4355c81b5a285bce88f3e2567'] = 'Forhåndsvisning af betaling';
 $_MODULE['<{pensopay}prestashop>pensopay_f63d05d5089d960baa75d6dafebb9bb0'] = 'Forhåndsvisning af kortlogoer';
 $_MODULE['<{pensopay}prestashop>pensopay_13784bb379be9e272e2f44367e11ea0e'] = 'PensoPay API';
